@@ -62,28 +62,6 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     rv.forEach(el => io.observe(el));
   }
-
-  /* hero video: desktop only, not with reduced motion or save-data */
-  const media = hero.querySelector('.hero-media');
-  const saveData = navigator.connection && navigator.connection.saveData;
-  if (!reduce && !saveData && matchMedia('(min-width: 48em)').matches) {
-    const v = document.createElement('video');
-    Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'auto' });
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    v.poster = 'img/hero-poster.webp';
-    v.src = media.dataset.video;
-    v.addEventListener('canplay', () => { media.querySelector('picture').replaceWith(v); }, { once: true });
-    v.load();
-    const btn = document.createElement('button');
-    btn.className = 'hero-toggle'; btn.type = 'button';
-    const icons = { pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>', play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>' };
-    const sync = () => { btn.innerHTML = v.paused ? icons.play : icons.pause; btn.setAttribute('aria-label', v.paused ? 'Odtwórz wideo w tle' : 'Zatrzymaj wideo w tle'); };
-    btn.addEventListener('click', () => { v.paused ? v.play() : v.pause(); sync(); });
-    v.addEventListener('play', sync); v.addEventListener('pause', sync);
-    hero.appendChild(btn); sync();
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (btn.dataset.user !== 'paused') v.play().catch(() => {}); }).observe(hero);
-    btn.addEventListener('click', () => { btn.dataset.user = v.paused ? 'paused' : ''; });
-  }
 })();
 
 /* occasion calendar: highlights the next occasion */
