@@ -16,6 +16,14 @@
   };
   new IntersectionObserver(([e]) => setSolid(!e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
 
+  /* logo: back to the top */
+  head.querySelector('.brand').addEventListener('click', e => {
+    e.preventDefault();
+    if (burger.getAttribute('aria-expanded') === 'true') openMenu(false);
+    scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+
   /* mobile menu: Esc, focus trap, close on link */
   const focusables = () => [burger, ...mnav.querySelectorAll('a')];
   const openMenu = open => {
@@ -38,7 +46,7 @@
   });
 
   /* active section in nav */
-  const links = [...document.querySelectorAll('.nav a')];
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
   const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
   const navObs = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;

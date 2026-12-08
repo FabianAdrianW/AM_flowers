@@ -357,19 +357,83 @@ h1 em,h2 em{color:#7A5A22}
 .foot p,.foot li,.foot__bottom,.foot__bottom span{color:rgba(244,238,227,.74)!important}
 .foot__bottom{border-color:rgba(201,164,92,.3)!important}
 ::selection{background:#F4EEE3;color:#1C1A17}
+
+/* ===== nagłówek 1:1 ze strony głównej (css/am.css, .site-head.is-solid); --u = 1rem strony głównej ===== */
+:root{--u:12.8px;--nav-h:calc(4.5 * var(--u))}
+@media (max-width:600px){:root{--u:16px}}
+.sh{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:rgba(251,248,242,.92);color:#1C1A17;box-shadow:0 1px 0 rgba(122,90,34,.24);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif}
+.sh__in{width:min(100% - 2.5 * var(--u),76 * var(--u));margin-inline:auto;height:100%;display:flex;align-items:center;gap:calc(1.5 * var(--u))}
+.sh__brand{display:flex;align-items:center;flex:none;min-height:44px}
+.sh__brand img{height:calc(3.1 * var(--u));width:auto}
+.sh__nav{display:none}
+.sh__nav ul{list-style:none;display:flex;gap:calc(.25 * var(--u));margin:0;padding:0}
+.sh__nav a{display:block;position:relative;padding:calc(.7 * var(--u)) calc(.85 * var(--u));font:500 calc(.8125 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:inherit;opacity:.86;transition:opacity .25s}
+.sh__nav a:after{content:"";position:absolute;left:calc(.85 * var(--u));right:calc(.85 * var(--u));bottom:calc(.35 * var(--u));height:1px;background:#C9A45C;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.sh__nav a[aria-current]{opacity:1}
+.sh__nav a[aria-current]:after{transform:scaleX(1)}
+@media (hover:hover){.sh__nav a:hover{opacity:1}.sh__nav a:hover:after{transform:scaleX(1)}}
+.sh__tel{display:none;font:500 calc(.875 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.06em;text-decoration:none;white-space:nowrap;color:inherit}
+.sh__cta{display:inline-flex;align-items:center;justify-content:center;gap:calc(.6 * var(--u));min-height:2.6rem;padding:calc(.65 * var(--u)) calc(1.1 * var(--u));border-radius:2px;border:1px solid #C9A45C;background:#C9A45C;color:#0F2A24;font:500 calc(.8125 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;margin-left:auto;transition:background .3s cubic-bezier(.22,1,.36,1),transform .2s}
+.sh__cta .count{display:grid;place-items:center;min-width:1.35em;height:1.35em;padding:0 .3em;border-radius:999px;background:#0F2A24;color:#F4EEE3;font-size:.9em;letter-spacing:0}
+.sh__cta:active{transform:translateY(1px)}
+.sh__cta.bump{animation:bump .6s var(--ease)}
+@media (hover:hover){.sh__cta:hover{background:#D8B66E;border-color:#D8B66E}}
+.sh__burger{width:2.75rem;height:2.75rem;display:grid;place-items:center;background:none;border:1px solid rgba(122,90,34,.24);border-radius:2px;color:inherit;cursor:pointer;flex:none}
+.sh__burger span{width:1.1rem;height:1px;background:currentColor;position:relative;transition:background .2s}
+.sh__burger span:before,.sh__burger span:after{content:"";position:absolute;left:0;width:100%;height:1px;background:currentColor;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sh__burger span:before{top:-6px}.sh__burger span:after{top:6px}
+.sh__burger[aria-expanded="true"] span{background:transparent}
+.sh__burger[aria-expanded="true"] span:before{transform:translateY(6px) rotate(45deg)}
+.sh__burger[aria-expanded="true"] span:after{transform:translateY(-6px) rotate(-45deg)}
+.sh__mnav{position:fixed;inset:var(--nav-h) 0 0;z-index:49;background:#0F2A24;color:#F4EEE3;padding:calc(2 * var(--u)) calc(1.25 * var(--u)) calc(2 * var(--u) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:calc(2 * var(--u));opacity:0;visibility:hidden;transform:translateY(-.5rem);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),visibility 0s .3s;overflow:auto}
+.sh__mnav.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.sh__mnav ul{list-style:none;margin:0;padding:0}
+.sh__mnav li{border-bottom:1px solid rgba(201,164,92,.32)}
+.sh__mnav a{display:flex;justify-content:space-between;align-items:center;padding:var(--u) 0;font:400 calc(1.75 * var(--u))/1.1 'Cormorant',Georgia,serif;text-decoration:none;color:inherit}
+.sh__mnav a small{font:500 calc(.7 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9A45C}
+.sh__mnav .sh__mbtn{display:flex;justify-content:center;width:100%;min-height:3rem;padding:calc(.8 * var(--u)) calc(1.5 * var(--u));border-radius:2px;background:#C9A45C;color:#0F2A24;font:500 calc(.8125 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@media (min-width:62em){
+  .sh__nav{display:block;margin-inline:auto}
+  .sh__tel{display:inline-block}
+  .sh__cta{margin-left:0;min-width:calc(9.75 * var(--u))}
+  .sh__burger,.sh__mnav{display:none}
+}
 </style>
 <link rel="stylesheet" href="css/arrive.css?v=1">
 <script src="js/arrive.js?v=1"></script>
 </head>
 <body>
 <div class="arrive-veil" aria-hidden="true"><i class="l"></i><i class="r"></i><div class="mark"><img src="logo/am-flowers-gold.svg" alt="" width="1233" height="947"><p>Dwa pokolenia,<br><b>AM</b>iłość do kwiatów ta sama.</p></div></div>
-<header class="nav">
-  <div class="nav__in">
-    <a class="brand" href="index.html" aria-label="AM Flowers, strona główna"><img src="logo/am-flowers-gold.svg" width="1233" height="947" alt="AM Flowers"></a>
-    <nav aria-label="Główna"><ul class="menu"><li><a href="index.html#historia">Historia</a></li><li><a href="sklep.html" aria-current="page">Sklep</a></li><li><a href="index.html#kwiatomat">Kwiatomat 24/7</a></li><li><a href="index.html#okazje">Śluby i pamięć</a></li><li><a href="index.html#kontakt">Kontakt</a></li></ul></nav>
-    <div class="nav__cta"><a class="nav__tel" href="tel:+48570740729" aria-label="Zadzwoń: 570 740 729"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>570 740 729</span></a><button class="cartbtn" id="openCart" aria-label="Koszyk"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Koszyk</span><span class="count" id="count">0</span></button></div>
+<header class="sh is-solid">
+  <div class="sh__in">
+    <a class="sh__brand" href="index.html" aria-label="AM Flowers, strona główna"><img src="logo/am-flowers-gold.svg" width="1233" height="947" alt="AM Flowers"></a>
+    <nav class="sh__nav" aria-label="Główna nawigacja">
+      <ul>
+        <li><a href="index.html#historia">Historia</a></li>
+        <li><a href="sklep.html" aria-current="page">Sklep</a></li>
+        <li><a href="index.html#oferta">Oferta</a></li>
+        <li><a href="index.html#kwiatomat">Kwiatomat 24/7</a></li>
+        <li><a href="index.html#firmy">Dla firm</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="sh__tel" href="tel:+48505308258">505 308 258</a>
+    <button class="sh__cta" id="openCart" type="button" aria-label="Koszyk">Koszyk <span class="count" id="count">0</span></button>
+    <button class="sh__burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Otwórz menu"><span></span></button>
   </div>
 </header>
+<div class="sh__mnav" id="mnav" hidden>
+  <ul>
+    <li><a href="index.html#historia">Historia <small>mama i córka</small></a></li>
+    <li><a href="sklep.html" aria-current="page">Sklep <small>online</small></a></li>
+    <li><a href="index.html#oferta">Oferta <small>co robimy</small></a></li>
+    <li><a href="index.html#kwiatomat">Kwiatomat <small>24/7</small></a></li>
+    <li><a href="index.html#okazje">Śluby i pamięć <small>na zamówienie</small></a></li>
+    <li><a href="index.html#firmy">Dla firm <small>abonament</small></a></li>
+    <li><a href="index.html#kontakt">Kontakt <small>pracownia</small></a></li>
+  </ul>
+  <a class="sh__mbtn" href="tel:+48505308258">Zadzwoń: 505 308 258</a>
+</div>
 
 <main>
   <section class="head wrap" aria-labelledby="h1">
@@ -629,6 +693,20 @@ $('#next').onclick=async()=>{if(step===1){setStep(2);setTimeout(()=>f.imie.focus
   if(!bg){bg=document.createElement('button');bg.className='burger';bg.setAttribute('aria-expanded','false');bg.setAttribute('aria-label','Menu');bg.innerHTML='<span></span><span></span><span></span>';nav.querySelector('.nav__cta').appendChild(bg);
     bg.addEventListener('click',()=>{const o=nav.classList.toggle('is-open');bg.setAttribute('aria-expanded',o)});
     links.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');bg.setAttribute('aria-expanded','false')}))}
+})();
+</script>
+<script>
+/* ===== menu mobilne (jak na stronie głównej) ===== */
+(()=>{const bg=document.querySelector('.sh__burger'),m=document.getElementById('mnav');if(!bg||!m)return;
+  const f=()=>[bg,...m.querySelectorAll('a')];
+  const open=o=>{bg.setAttribute('aria-expanded',String(o));bg.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu');
+    if(o){m.hidden=false;requestAnimationFrame(()=>m.classList.add('open'))}else{m.classList.remove('open');setTimeout(()=>{if(bg.getAttribute('aria-expanded')==='false')m.hidden=true},320)}
+    document.body.style.overflow=o?'hidden':''};
+  bg.addEventListener('click',()=>open(bg.getAttribute('aria-expanded')!=='true'));
+  m.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
+  document.addEventListener('keydown',e=>{if(bg.getAttribute('aria-expanded')!=='true')return;
+    if(e.key==='Escape'){open(false);bg.focus()}
+    if(e.key==='Tab'){const l=f(),a=l[0],z=l[l.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 })();
 </script>
 </body>
