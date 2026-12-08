@@ -373,8 +373,8 @@ h1 em,h2 em{color:#7A5A22}
 .sh__nav a[aria-current]:after{transform:scaleX(1)}
 @media (hover:hover){.sh__nav a:hover{opacity:1}.sh__nav a:hover:after{transform:scaleX(1)}}
 .sh__tel{display:none;font:500 calc(.875 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.06em;text-decoration:none;white-space:nowrap;color:inherit}
-.sh__cta{display:inline-flex;align-items:center;justify-content:center;gap:calc(.6 * var(--u));min-height:2.6rem;padding:calc(.65 * var(--u)) calc(1.1 * var(--u));border-radius:2px;border:1px solid #C9A45C;background:#C9A45C;color:#0F2A24;font:500 calc(.8125 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;margin-left:auto;transition:background .3s cubic-bezier(.22,1,.36,1),transform .2s}
-.sh__cta .count{display:grid;place-items:center;min-width:1.35em;height:1.35em;padding:0 .3em;border-radius:999px;background:#0F2A24;color:#F4EEE3;font-size:.9em;letter-spacing:0}
+.sh__cta{display:inline-flex;align-items:center;justify-content:center;gap:calc(.6 * var(--u));min-height:calc(2.6 * var(--u));padding:calc(.65 * var(--u)) calc(1.1 * var(--u));border-radius:2px;border:1px solid #C9A45C;background:#C9A45C;color:#0F2A24;font:500 calc(.8125 * var(--u))/1 'Jost',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;margin-left:auto;transition:background .3s cubic-bezier(.22,1,.36,1),transform .2s}
+.sh__cta .count{display:grid;place-items:center;min-width:1.35em;height:1.35em;margin-block:-.3em;padding:0 .3em;border-radius:999px;background:#0F2A24;color:#F4EEE3;font-size:.9em;letter-spacing:0}
 .sh__cta:active{transform:translateY(1px)}
 .sh__cta.bump{animation:bump .6s var(--ease)}
 @media (hover:hover){.sh__cta:hover{background:#D8B66E;border-color:#D8B66E}}
