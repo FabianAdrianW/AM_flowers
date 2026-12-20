@@ -43,13 +43,6 @@ Lokalnie: `npx wrangler pages dev .` (funkcje) albo `python3 -m http.server` (sa
 ## Edycja oferty
 Ceny i produkty: `data/products.json`. Zdjęcie do `img/` (WebP, proporcja 4:5), ścieżka w `img`, opcjonalne drugie zdjęcie w `alt`. Pozycje z `"from": true` mają cenę „od” i są płatne przy odbiorze.
 
-## Do uzupełnienia
-- Adres potwierdzony: ul. Iwaszkiewicza 137B.
-- Godziny otwarcia, e-mail, przypisanie telefonów (505 308 258 / 570 740 729).
-- Ceny, dopłaty za wielkość, koszt i strefa dostawy (robocze).
-- Pełna nazwa spółki AM Flowers, NIP, KRS w regulaminie i polityce prywatności.
-- Rok 2021 i imię córki w sekcji „Historia”.
-- Kwiatomat: sposób płatności, prawdziwe zdjęcie.
-- Zgoda na zdjęcia z Facebooka (produkty p01–p16).
-- Oferta (sekcje „Oferta”, „Dla firm”, „Pytania”): potwierdzić z AM Flowers, które usługi faktycznie prowadzą (abonament dla firm, kosze prezentowe, rośliny i kwiaty trwałe, dekoracje sal) i czy zamówienie „na dziś” jest możliwe.
-- Po wdrożeniu: Google Business Profile, Search Console.
+## Status
+
+Podgląd przed publikacją. Część treści (godziny, dane firmy, ceny) czeka na potwierdzenie przez klienta i jest oznaczona na stronie.
